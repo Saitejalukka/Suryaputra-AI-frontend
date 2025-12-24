@@ -20,9 +20,12 @@ const Main = () => {
 	const [isLoading, setIsLoading] = useState(false);
 	const askQuestion = async (query: string) => {
 		try {
-			const res = await axios.post("http://127.0.0.1:5000/search", {
-				question: query,
-			});
+			const res = await axios.post(
+				"https://suryaputra-mockapi-a-chatbotapp-3.onrender.com/search",
+				{
+					question: query,
+				}
+			);
 			const data = res.data;
 			console.dir(data);
 			setShowResponse(data.answer);
@@ -76,7 +79,6 @@ const Main = () => {
 				className={`bg-cover bg-center w-[100vw] h-[100vh] relative ${
 					isDarkMode ? "bg-black text-white" : "bg-white text-black"
 				}`}
-				
 			>
 				<button
 					onClick={toggleMode}
